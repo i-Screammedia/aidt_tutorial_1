@@ -3874,6 +3874,9 @@ html.is-self-home body.is-lobby-self-lesson03 .lobby-hot.self-due-spot {
   pointer-events: none;
 }
 html.is-self-home body.is-lobby-self-play .self-play-side { display: flex; }
+html.is-self-home body.is-lobby-self-play .self-play-side:has(figure[data-play="class"].is-on) {
+  width: min(1368px, 89%, calc(52vh * 1918 / 912));
+}
 .self-play-side figure {
   display: none;
   margin: 0;
@@ -3931,6 +3934,17 @@ html.is-self-home body.is-lobby-self-play .lobby-toast { z-index: 12; }
     0 0 0 8px rgba(255, 122, 0, 0.35),
     0 0 18px 4px rgba(255, 106, 0, 0.7);
   animation: design-spot 1.25s ease-in-out infinite;
+}
+.self-play-label {
+  margin: 0;
+  padding: 10px 16px 8px;
+  color: #163a6b;
+  background: #eef4fb;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+  text-align: center;
 }
 .self-play-side figcaption {
   padding: 11px 16px 13px;
@@ -4548,7 +4562,7 @@ body.is-self-cell-tip .menu-tip-body,
 body.is-self-task-tip .menu-tip-body,
 body.is-self-due-tip .menu-tip-body,
 body.is-self-game-tip .menu-tip-body { min-width: max-content; }
-body.is-self-play-tip .menu-tip { max-width: min(620px, 46%); }
+body.is-self-play-tip .menu-tip { max-width: min(680px, 52%); }
 body.is-self-play-tip .menu-tip-body { min-width: 0; }
 .menu-tip::before {
   content: "";

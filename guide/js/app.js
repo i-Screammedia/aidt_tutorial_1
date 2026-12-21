@@ -1849,10 +1849,17 @@
       const tipW = tip.offsetWidth || 360;
       const tipH = tip.offsetHeight || 110;
       if (playTip) {
-        const left = Math.max(12, Math.min(frameBox.width * 0.36, frameBox.width - tipW - 12));
-        const top = Math.max(12, frameBox.height * 0.08);
-        tip.style.left = `${Math.round(left)}px`;
-        tip.style.top = `${Math.round(top)}px`;
+        const card = document.querySelector(".self-play-side figure.is-on");
+        const anchor = card?.querySelector(".self-play-label") || card;
+        if (anchor) {
+          const anchorBox = anchor.getBoundingClientRect();
+          let left = anchorBox.left - frameBox.left + (anchorBox.width - tipW) / 2;
+          left = Math.max(12, Math.min(left, frameBox.width - tipW - 12));
+          let top = anchorBox.top - frameBox.top - tipH - 10;
+          top = Math.max(8, Math.min(top, frameBox.height - tipH - 8));
+          tip.style.left = `${Math.round(left)}px`;
+          tip.style.top = `${Math.round(top)}px`;
+        }
       } else {
         tip.style.left = `${Math.round(Math.max(12, (frameBox.width - tipW) / 2))}px`;
         tip.style.top = `${Math.round(Math.max(12, (frameBox.height - tipH) / 2))}px`;
@@ -2509,11 +2516,16 @@
       fig.classList.toggle("is-on", fig.dataset.play === name);
     });
   }
-  function showSelfPlayTip() {
+  function showSelfPlayTip(card) {
     const titleEl = $("#menuTipTitle");
     const textEl = $("#menuTipText");
     const nextEl = $("#menuTipNext");
-    if (titleEl) titleEl.innerHTML = "스스로 학습의 [수학 게임]은 학생 혼자 진행하는 싱글 모드만 이용할 수 있습니다.<br>반 친구들과 함께하는 멀티 모드는 선생님께서 [수업] 메뉴에서 해당 기능을 활성화해 주셔야 이용할 수 있습니다.";
+    const rule = "스스로 학습의 [수학 게임]은 학생 혼자 진행하는 싱글 모드만 이용할 수 있습니다.<br>반 친구들과 함께하는 멀티 모드는 선생님께서 [수업] 메뉴에서 해당 기능을 활성화해 주셔야 이용할 수 있습니다.";
+    if (titleEl) {
+      titleEl.innerHTML = card === "together"
+        ? rule
+        : "아래 화면은 [수업] 메뉴의 수업 화면입니다.<br>" + rule;
+    }
     if (textEl) textEl.innerHTML = "";
     if (nextEl) nextEl.textContent = "반짝이는 곳을 누르면 다음 설명";
     document.body.classList.add("is-self-play-tip");
@@ -2522,6 +2534,7 @@
   $("#lobbyPlayGame")?.addEventListener("click", () => {
     if (!document.body.classList.contains("is-lobby-self-play")) return;
     setPlayCard("together");
+    showSelfPlayTip("together");
   });
   $("#lobbyPlayToggle")?.addEventListener("click", () => {
     if (!document.body.classList.contains("is-lobby-self-play")) return;
